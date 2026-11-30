@@ -54,7 +54,7 @@ public class Duration{
 	}
 	
 	public boolean equals(Duration other){
-		if(hours==other.hours && minutes==other.minutes && seconds==other.seconds){
+		if(getTotalSeconds()==other.getTotalSeconds()){
 			return true;
 		}
 		return false;
