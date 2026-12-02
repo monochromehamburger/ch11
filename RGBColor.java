@@ -68,5 +68,10 @@ public class RGBColor {
     public String toString() {
         return "rgb(" + red + ", " + green + ", " + blue + ")";
     }
+    private static RGBColor darkest(RGBColor a, RGBColor b, RGBColor c) {
+        if(a.brightness()<=b.brightness() && a.brightness()<=b.brightness())return a;
+        if(b.brightness()<=c.brightness())return b;
+        return c;
+    }
 }
 

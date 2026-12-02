@@ -1,21 +1,28 @@
 public class Main {
     public static void main(String[] args) {
-        WordleGame game = new WordleGame("CRANE");
-        System.out.println(game.guess("SLATE"));
-        System.out.println(game.guess("TRACE"));
-        System.out.println(game.guess("NACRE"));
-        System.out.println(game.getGuessesLeft());
-        System.out.println(game.isOver());
-        System.out.println(game.guess("CRANE"));
-        System.out.println(game.isSolved() + " " + game.isOver());
-        System.out.println(game.guess("ABOUT"));
-        System.out.println(game.getGuessesLeft());
+        VendingMachine chips = new VendingMachine("Chips", 2, 150);
+        VendingMachine juice = new VendingMachine("Juice", 5, 225);
+        System.out.println(chips);
+        System.out.println(VendingMachine.getTotalSold());
+        chips.insert(100);
+        System.out.println(chips.purchase());
+        chips.insert(100);
+        System.out.println(chips.getCredit());
+        System.out.println(chips.purchase());
+        System.out.println(chips);
+        chips.insert(500);
+        System.out.println(chips.purchase());
+        System.out.println(chips.purchase());
+        System.out.println(chips.isSoldOut());
+        System.out.println(chips.insert(200));
+        System.out.println(chips);
+        juice.insert(200);
+        System.out.println(juice.purchase());
+        System.out.println(juice.cancel());
+        System.out.println(juice);
+        juice.insert(225);
+        System.out.println(juice.purchase());
+        System.out.println(VendingMachine.getTotalSold());
 
-        WordleGame hard = new WordleGame("JAZZY");
-        for (int i = 0; i < 6; i++) {
-            hard.guess("PIZZA");
-        }
-        System.out.println(hard.guess("JAZZY"));
-        System.out.println(hard.isSolved());
     }
 }
