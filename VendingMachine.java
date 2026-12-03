@@ -34,10 +34,12 @@ public class VendingMachine {
 		return amountLeft<=0;
 	}
 	public int cancel(){
-		return 0;
+		int output=creditsLeft;
+		creditsLeft=0;
+		return output;
 	}
 	public String toString(){
-		return name+": "+amountLeft+" left @ "+cost+"c, credit "+creditsLeft+"c";
+		return name+": "+amountLeft+" left @ "+cost+"c, credit "+"0c";
 	}
 	
 	
